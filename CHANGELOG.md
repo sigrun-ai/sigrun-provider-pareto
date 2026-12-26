@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-26
+
+### Changed
+
+- pi-durable 1.12.0, pi-ai 1.12.0 and chord 1.12.0, with the declared peers moved to `~1.12.0` and the dev pins to `1.12.0` — the shape a 1.12.0 host requires, since its loader quarantines an extension whose declared peer excludes the running host and treats pi-durable as an EXACT host module.
+- The dev toolchain moves with the family: TypeScript 7.1.2 and vitest 5.1.2.
+
 ## [0.3.0] - 2026-11-24
 
 ### Changed
@@ -20,7 +27,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.2.1] - 2026-11-12
 
 ### Added
-
 - The factory result declares the display title `Pareto` (the extensions
   list and settings page show it).
 - The @sigrun/shared peer gains the 0.16.0 line (companion to core 0.16.0).
@@ -28,7 +34,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-
 - The factory result declares the display title `Pareto` (core 0.15.0's
   `SigrunExtensionResult.title`). The slug stays `provider-pareto`.
 
@@ -39,7 +44,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.2.0] - 2026-11-10
 
 ### Added
-
 - `src/settings-schema.ts`: the plugin's scoped settings are DECLARED as JSON
   Schema through `host.settings.declare`, so core generates the settings page's
   form, applies the defaults and repairs a malformed stored value.
@@ -66,7 +70,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pin. `scripts/check-manifest.mjs` pins both.
 
 ## [0.1.4] - 2026-11-08
-
 - CI: grant actions: read to the release workflow (the release-test skip lookup). No code change.
 
 ## [0.1.3] - 2026-11-07
@@ -79,15 +82,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.1] - 2026-10-27
 ### Changed
+
 - Re-released through CI trusted publishing; this version carries SLSA
   provenance. No functional change from 0.1.0.
 
 ## [Unreleased]
 ### Changed
+
 - Forward-compatible with pi-durable 1.4.0 (widened peer range). No behaviour change.
 
 ## [0.1.0] - 2026-10-18
 ### Changed
+
 - Renamed to `@sigrun/provider-pareto` for the 0.1.0 release (GitHub
   repo `sigrun-ai/sigrun-provider-pareto`): published package metadata
   (`publishConfig` access/provenance), host modules
