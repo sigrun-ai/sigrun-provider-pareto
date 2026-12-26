@@ -16,13 +16,54 @@
  * it into the base URL every published model is stamped with, so an edited
  * value lands at the next boot — the contract this package already documents.
  */
-import { Type, type Static } from "typebox";
+import { type Static } from "@earendil-works/pi-schema";
+/**
+ * Widen a TypeBox schema to the host's structural JSON-Schema contract
+ * (`SettingsJsonSchema = Readonly<Record<string, unknown>>`): TypeBox's
+ * TObject carries no string index signature, but every schema it builds
+ * IS a plain JSON object. The `Static` type stays on the original.
+ */
+/**
+ * The host contract for an exported schema.
+ *
+ * `tsc --declaration` cannot name pi-schema's private `STATIC` brand on an
+ * exported const (TS4023), and annotating the const itself would erase the
+ * schema's `Static` type at every use. So the const keeps its inferred type and
+ * the emitted .d.ts names THIS alias instead.
+ */
+export type SettingsJsonSchema = Readonly<Record<string, unknown>>;
 /**
  * Pareto's [OI]-compatible endpoint (live-verified 2026-10-18): the `baseUrl`
  * default, and what a repaired value falls back to.
  */
+/**
+ * The `x-sigrun-*` keywords are sigrun's own settings contract: the settings
+ * form reads them, and pi-schema's `Annotations` type names none of them.
+ * Merging them into that interface widens what every builder accepts, so the
+ * schema below reads exactly as its JSON does — no cast, and `Static<...>`
+ * keeps describing the settings object.
+ */
+declare module "@earendil-works/pi-schema" {
+    interface Annotations<T = unknown> {
+        "x-sigrun-apply"?: "live" | "restart";
+        "x-sigrun-summary"?: readonly string[];
+        "x-sigrun-key"?: string;
+        "x-sigrun-env"?: string;
+        "x-sigrun-overridable"?: boolean;
+        "x-sigrun-model"?: string;
+        "x-sigrun-inherit"?: boolean;
+    }
+}
 export declare const PARETO_BASE_URL = "https://api.paretoinference.com/v1";
-export declare const PARETO_SETTINGS_SCHEMA: Type.TObject<{
-    baseUrl: Type.TOptional<Type.TString>;
-}> & Readonly<Record<string, unknown>>;
-export type ParetoProviderSettings = Static<typeof PARETO_SETTINGS_SCHEMA>;
+declare const pSettingsSource: import("@earendil-works/pi-schema").Schema<{
+    baseUrl?: string | undefined;
+}>;
+/**
+ * The exported schema. The annotation is for DECLARATION EMIT: pi-schema brands
+ * a schema with a private `STATIC` symbol that `tsc --declaration` cannot name
+ * on an exported const (TS4023). The settings TYPE derives from the unexported
+ * `pSettingsSource`, so `Static<>` still describes the settings object.
+ */
+export declare const PARETO_SETTINGS_SCHEMA: Readonly<Record<string, unknown>>;
+export type ParetoProviderSettings = Static<typeof pSettingsSource>;
+export {};

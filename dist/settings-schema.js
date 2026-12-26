@@ -16,23 +16,10 @@
  * it into the base URL every published model is stamped with, so an edited
  * value lands at the next boot — the contract this package already documents.
  */
-import { Type } from "typebox";
-/**
- * Widen a TypeBox schema to the host's structural JSON-Schema contract
- * (`SettingsJsonSchema = Readonly<Record<string, unknown>>`): TypeBox's
- * TObject carries no string index signature, but every schema it builds
- * IS a plain JSON object. The `Static` type stays on the original.
- */
-function asJsonSchema(schema) {
-    return schema;
-}
-/**
- * Pareto's [OI]-compatible endpoint (live-verified 2026-10-18): the `baseUrl`
- * default, and what a repaired value falls back to.
- */
+import { obj, opt, str } from "@earendil-works/pi-schema";
 export const PARETO_BASE_URL = "https://api.paretoinference.com/v1";
-export const PARETO_SETTINGS_SCHEMA = asJsonSchema(Type.Object({
-    baseUrl: Type.Optional(Type.String({
+const pSettingsSource = obj({
+    baseUrl: opt(str({
         title: "Base URL",
         description: "The [OI]-compatible `/v1` base URL the catalog is fetched from (`<base>/models`) — a deployment-specific endpoint or a proxy in front of one. Pareto's documented endpoint is the default.",
         // The deleted resolver trimmed the value before its non-empty
@@ -50,4 +37,11 @@ export const PARETO_SETTINGS_SCHEMA = asJsonSchema(Type.Object({
         default: PARETO_BASE_URL,
         "x-sigrun-apply": "restart",
     })),
-}));
+}, { open: true });
+/**
+ * The exported schema. The annotation is for DECLARATION EMIT: pi-schema brands
+ * a schema with a private `STATIC` symbol that `tsc --declaration` cannot name
+ * on an exported const (TS4023). The settings TYPE derives from the unexported
+ * `pSettingsSource`, so `Static<>` still describes the settings object.
+ */
+export const PARETO_SETTINGS_SCHEMA = pSettingsSource;
